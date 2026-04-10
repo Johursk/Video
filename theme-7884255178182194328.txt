@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Mini App - Adsgram</title>
+    
+    <script src="https://sad.adsgram.ai/js/adsgram-ad-sdk.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #0077b5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Adsgram Interstitial Test</h2>
+        <p>Nicher button-e click kore ad dekhun</p>
+        <button id="showAdBtn">Show Ad</button>
+    </div>
+
+    <script>
+        // Tomar Block ID eikhane set kora holo
+        const AdController = window.Adsgram.init({ blockId: "int-27380" });
+
+        document.getElementById('showAdBtn').addEventListener('click', () => {
+            // Ad show korar function
+            AdController.show().then((result) => {
+                // Ad successfully dekha shesh hole
+                console.log("Ad Success:", result);
+                alert("Dhanyabad! Ad-ti purno hoyeche.");
+            }).catch((result) => {
+                // Error ba user ad skip korle
+                console.error("Ad Error/Skip:", result);
+                alert("Ad dekhate somossa hoyeche ba skip kora hoyeche.");
+            });
+        });
+    </script>
+
+</body>
+</html>
